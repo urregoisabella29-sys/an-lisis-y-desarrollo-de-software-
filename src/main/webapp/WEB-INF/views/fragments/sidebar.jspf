@@ -1,0 +1,103 @@
+<%@ page pageEncoding="UTF-8" %>
+<aside class="app-sidebar" id="app-sidebar" aria-label="Navegación principal">
+    <a class="brand-link" href="${pageContext.request.contextPath}/dashboard" aria-label="FIX ELEVATOR SAS, panel principal">
+        <img src="${pageContext.request.contextPath}/assets/images/fix-elevator-logo.jpeg"
+             alt="FIX ELEVATOR SAS, comprometidos por su seguridad">
+    </a>
+    <p class="sidebar-section-label">Workspace</p>
+    <nav class="sidebar-nav">
+        <a class="${activeNav == 'dashboard' ? 'sidebar-link is-active' : 'sidebar-link'}"
+           href="${pageContext.request.contextPath}/dashboard">
+            <svg class="icon" aria-hidden="true"><use href="${pageContext.request.contextPath}/assets/icons.svg#icon-grid"></use></svg>
+            <span>Panel principal</span>
+        </a>
+        <c:if test="${sessionScope.usuarioAutenticado.rol == 'ADMINISTRADOR'}">
+            <p class="sidebar-section-label">Administración</p>
+            <a class="${activeNav == 'usuarios' ? 'sidebar-link is-active' : 'sidebar-link'}"
+               href="${pageContext.request.contextPath}/admin/usuarios">
+                <svg class="icon" aria-hidden="true"><use href="${pageContext.request.contextPath}/assets/icons.svg#icon-users"></use></svg>
+                <span>Usuarios</span>
+            </a>
+            <a class="${activeNav == 'tecnicos' ? 'sidebar-link is-active' : 'sidebar-link'}"
+               href="${pageContext.request.contextPath}/admin/tecnicos">
+                <svg class="icon" aria-hidden="true"><use href="${pageContext.request.contextPath}/assets/icons.svg#icon-tools"></use></svg>
+                <span>Técnicos</span>
+            </a>
+            <a class="${activeNav == 'clientes' ? 'sidebar-link is-active' : 'sidebar-link'}"
+               href="${pageContext.request.contextPath}/admin/clientes">
+                <svg class="icon" aria-hidden="true"><use href="${pageContext.request.contextPath}/assets/icons.svg#icon-user"></use></svg>
+                <span>Clientes</span>
+            </a>
+            <a class="${activeNav == 'ascensores' ? 'sidebar-link is-active' : 'sidebar-link'}"
+               href="${pageContext.request.contextPath}/admin/ascensores">
+                <svg class="icon" aria-hidden="true"><use href="${pageContext.request.contextPath}/assets/icons.svg#icon-elevator"></use></svg>
+                <span>Ascensores</span>
+            </a>
+            <a class="${activeNav == 'mantenimientos' ? 'sidebar-link is-active' : 'sidebar-link'}"
+               href="${pageContext.request.contextPath}/admin/mantenimientos">
+                <svg class="icon" aria-hidden="true"><use href="${pageContext.request.contextPath}/assets/icons.svg#icon-calendar"></use></svg>
+                <span>Mantenimientos</span>
+            </a>
+            <a class="${activeNav == 'repuestos' ? 'sidebar-link is-active' : 'sidebar-link'}"
+               href="${pageContext.request.contextPath}/admin/repuestos">
+                <svg class="icon" aria-hidden="true"><use href="${pageContext.request.contextPath}/assets/icons.svg#icon-box"></use></svg>
+                <span>Repuestos</span>
+            </a>
+        </c:if>
+        <c:if test="${sessionScope.usuarioAutenticado.rol == 'TECNICO'}">
+            <p class="sidebar-section-label">Operación técnica</p>
+            <a class="${activeNav == 'tecnico-mantenimientos' ? 'sidebar-link is-active' : 'sidebar-link'}"
+               href="${pageContext.request.contextPath}/tecnico/mantenimientos">
+                <svg class="icon" aria-hidden="true"><use href="${pageContext.request.contextPath}/assets/icons.svg#icon-calendar"></use></svg>
+                <span>Mis mantenimientos</span>
+            </a>
+            <a class="${activeNav == 'tecnico-ascensores' ? 'sidebar-link is-active' : 'sidebar-link'}"
+               href="${pageContext.request.contextPath}/tecnico/ascensores">
+                <svg class="icon" aria-hidden="true"><use href="${pageContext.request.contextPath}/assets/icons.svg#icon-elevator"></use></svg>
+                <span>Ascensores asignados</span>
+            </a>
+        </c:if>
+        <c:if test="${sessionScope.usuarioAutenticado.rol == 'ASESOR_COMERCIAL'}">
+            <p class="sidebar-section-label">Comercial</p>
+            <a class="${activeNav == 'asesor-clientes' ? 'sidebar-link is-active' : 'sidebar-link'}"
+               href="${pageContext.request.contextPath}/asesor/clientes">
+                <svg class="icon" aria-hidden="true"><use href="${pageContext.request.contextPath}/assets/icons.svg#icon-building"></use></svg>
+                <span>Clientes y ascensores</span>
+            </a>
+        </c:if>
+        <c:if test="${sessionScope.usuarioAutenticado.rol == 'CLIENTE'}">
+            <p class="sidebar-section-label">Mi cuenta</p>
+            <a class="${activeNav == 'cliente-ascensores' ? 'sidebar-link is-active' : 'sidebar-link'}"
+               href="${pageContext.request.contextPath}/cliente/ascensores">
+                <svg class="icon" aria-hidden="true"><use href="${pageContext.request.contextPath}/assets/icons.svg#icon-elevator"></use></svg>
+                <span>Mis ascensores</span>
+            </a>
+        </c:if>
+    </nav>
+    <div class="sidebar-account">
+        <div class="sidebar-user">
+            <span class="user-avatar" aria-hidden="true">
+                <svg class="icon" aria-hidden="true"><use href="${pageContext.request.contextPath}/assets/icons.svg#icon-user"></use></svg>
+            </span>
+            <span class="sidebar-user-copy">
+                <strong><c:out value="${sessionScope.usuarioAutenticado.nombre}"/></strong>
+                <span>
+                    <c:choose>
+                        <c:when test="${sessionScope.usuarioAutenticado.rol == 'ADMINISTRADOR'}">Administrador</c:when>
+                        <c:when test="${sessionScope.usuarioAutenticado.rol == 'TECNICO'}">Técnico</c:when>
+                        <c:when test="${sessionScope.usuarioAutenticado.rol == 'ASESOR_COMERCIAL'}">Asesor comercial</c:when>
+                        <c:otherwise>Cliente</c:otherwise>
+                    </c:choose>
+                </span>
+            </span>
+        </div>
+        <form method="post" action="${pageContext.request.contextPath}/logout">
+            <input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>">
+            <button class="logout-button" type="submit">
+                <svg class="icon" aria-hidden="true"><use href="${pageContext.request.contextPath}/assets/icons.svg#icon-logout"></use></svg>
+                <span>Cerrar sesión</span>
+            </button>
+        </form>
+    </div>
+</aside>
+<button class="sidebar-backdrop" type="button" aria-label="Cerrar menú" data-menu-close></button>
